@@ -8,6 +8,8 @@
     <div class="offset-md-2 col-md-8">
         <div class="card">
 
+            <!-- No Changes Message -->
+           
             @if (isset($user))
 
                 <div class="card-header">
@@ -15,6 +17,7 @@
                 </div>
 
                 <div class="card-body">
+
                     <!-- Update User Form -->
                     <form action="{{ url('users/update') }}" method="POST" autocomplete="off">
                         @csrf
@@ -24,19 +27,25 @@
                         <!-- User Name -->
                         <div class="mb-3">
                             <label class="form-label">Name</label>
-                            <input type="text" name="name" class="form-control" value="{{ $user->name }}">
+                            <input type="text" name="name"
+                                   class="form-control"
+                                   value="{{ $user->name }}">
                         </div>
 
                         <!-- User Email -->
                         <div class="mb-3">
                             <label class="form-label">Email</label>
-                            <input type="text" name="email" class="form-control" value="{{ $user->email }}">
+                            <input type="text" name="email"
+                                   class="form-control"
+                                   value="{{ $user->email }}">
                         </div>
 
                         <!-- New Password -->
                         <div class="mb-3">
                             <label class="form-label">New Password</label>
-                            <input type="password" name="password" class="form-control" autocomplete="new-password">
+                            <input type="password" name="password"
+                                   class="form-control"
+                                   autocomplete="new-password">
                         </div>
 
                         <!-- Update User Button -->
@@ -46,6 +55,18 @@
                             </button>
                         </div>
                     </form>
+
+                    <!-- Validation Errors -->
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            <ul>
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
                 </div>
 
             @else
@@ -55,6 +76,7 @@
                 </div>
 
                 <div class="card-body">
+
                     <!-- New User Form -->
                     <form action="{{ url('users/create') }}" method="POST" autocomplete="off">
                         @csrf
@@ -62,19 +84,25 @@
                         <!-- User Name -->
                         <div class="mb-3">
                             <label class="form-label">Name</label>
-                            <input type="text" name="name" class="form-control" autocomplete="off">
+                            <input type="text" name="name"
+                                   class="form-control"
+                                   autocomplete="off">
                         </div>
 
                         <!-- User Email -->
                         <div class="mb-3">
                             <label class="form-label">Email</label>
-                            <input type="text" name="email" class="form-control" autocomplete="off">
+                            <input type="text" name="email"
+                                   class="form-control"
+                                   autocomplete="off">
                         </div>
 
                         <!-- User Password -->
                         <div class="mb-3">
                             <label class="form-label">Password</label>
-                            <input type="password" name="password" class="form-control" autocomplete="new-password">
+                            <input type="password" name="password"
+                                   class="form-control"
+                                   autocomplete="new-password">
                         </div>
 
                         <!-- Add User Button -->
@@ -84,6 +112,18 @@
                             </button>
                         </div>
                     </form>
+
+                    <!-- Validation Errors -->
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            <ul>
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
                 </div>
 
             @endif
@@ -92,12 +132,14 @@
 
         <!-- Current Users -->
         <div class="card mt-4">
+
             <div class="card-header">
                 Current Users
             </div>
 
             <div class="card-body">
                 <table class="table table-striped">
+
                     <thead>
                         <tr>
                             <th>Name</th>
@@ -113,15 +155,21 @@
                                 <td>{{ $user->email }}</td>
 
                                 <td>
-                                    <form action="{{ url('users/delete/' . $user->id) }}" method="POST" class="d-inline">
+                                    <!-- Delete User -->
+                                    <form action="{{ url('users/delete/' . $user->id) }}"
+                                          method="POST" class="d-inline">
                                         @csrf
+
                                         <button type="submit" class="btn btn-danger">
                                             <i class="fa fa-trash me-2"></i>Delete
                                         </button>
                                     </form>
 
-                                    <form action="{{ url('users/edit/' . $user->id) }}" method="POST" class="d-inline">
+                                    <!-- Edit User -->
+                                    <form action="{{ url('users/edit/' . $user->id) }}"
+                                          method="POST" class="d-inline">
                                         @csrf
+
                                         <button type="submit" class="btn btn-info">
                                             <i class="fa fa-info me-2"></i>Edit
                                         </button>
@@ -130,10 +178,11 @@
                             </tr>
                         @endforeach
                     </tbody>
+
                 </table>
             </div>
-        </div>
 
+        </div>
     </div>
 </div>
 @endsection

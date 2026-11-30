@@ -43,7 +43,8 @@ Route:: post('create',  [Taskcontroller::class, 'create']);
 Route::post('delete/{id}', [Taskcontroller::class,'delete']);
 
 
-Route::post('edit/{id}',[Taskcontroller::class,'edit']);
+ Route::post('edit/{id}',[Taskcontroller::class,'edit']);
+
 
 Route::post('update', [Taskcontroller::class,'update']);
 
@@ -57,7 +58,7 @@ Route::post('users/create', [UserController::class, 'create']);
 
 Route::post('users/delete/{id}', [UserController::class, 'delete']);
 
-Route::post('users/edit/{id}', [UserController::class, 'edit']);
+Route::match(['get', 'post'], 'users/edit/{id}', [UserController::class, 'edit']);
 
 Route::post('users/update', [UserController::class, 'update']);
 
