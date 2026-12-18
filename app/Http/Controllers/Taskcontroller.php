@@ -4,12 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Models\Task;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+
 class Taskcontroller extends Controller
 {
+  public function __construct(){
+    $this->middleware('auth');
+}
 public function index () {
  // $tasks=DB::table('tasks')->get();
-    $tasks= Task::all();
+    $tasks= Task::where('user_id',Auth::id())->get();
     return view('tasks',compact('tasks'));
 }
 
@@ -21,8 +26,10 @@ $validate=$request->validate([
     'name'=>'required|max:10'
 ]);
    $task_name=$request->name;
+
    $task =new Task;
     $task-> name=$task_name;
+     $task->user_id= Auth::id();
     $task->save(); // عملية الاضافة
     return redirect()->back();
 }
@@ -38,7 +45,7 @@ public function edit($id){
   // $tasks= DB::table('tasks')->get();
 
   $task= Task::find($id);
-  $tasks=Task::all();
+$tasks = Task::where('user_id', Auth::id())->get();
       return view('tasks', compact('task','tasks'));
 
 }
@@ -49,7 +56,7 @@ public  function update (Request $request){
 
 $validate = $request->validate([
     'name' => 'required|max:10'
-    
+
 ]);
 
   $id =$request ->id;
